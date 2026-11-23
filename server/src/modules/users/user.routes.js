@@ -1,14 +1,35 @@
 import express from "express";
 import userController from "./user.controller.js";
-// import { authenticate } from "../../middleware/authenticate.middleware.js";
+import authMiddleware from "../auth/auth.middleware.js";
 
 const router = express.Router();
 
-// router.use(authenticate);
+router.get(
+  "/",
+  authMiddleware.authenticate,
+  authMiddleware.authorize("ADMIN"),
+  userController.getAllUsers,
+);
 
-router.get("/", userController.getAllUsers);
-router.get("/id/:id", userController.getUserById);
-router.get("/nev/:name", userController.getUserByName);
-router.delete("/id/:id", userController.deleteUser);
+router.get(
+  "/id/:id",
+  authMiddleware.authenticate,
+  authMiddleware.authorize("ADMIN"),
+  userController.getUserById,
+);
+
+router.patch(
+  "/id/:id/role",
+  authMiddleware.authenticate,
+  authMiddleware.authorize("ADMIN"),
+  userController.updateUserRole,
+);
+
+router.delete(
+  "/id/:id",
+  authMiddleware.authenticate,
+  authMiddleware.authorize("ADMIN"),
+  userController.deleteUser,
+);
 
 export default router;

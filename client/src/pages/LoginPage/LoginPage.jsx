@@ -1,13 +1,16 @@
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useNavigate, useLocation } from "react-router";
 import { useState } from "react";
+
+import { useAuth } from "../../hooks/useAuth";
 import { validateLogin } from "./LoginPage.validation";
-import { useAuth } from "../../auth/useAuth";
+
 import logo from "../../assets/panic_desk_logo.png";
 import styles from "./LoginPage.module.css";
 
 export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
+
   const { login } = useAuth();
 
   const [form, setForm] = useState({
@@ -19,10 +22,15 @@ export default function LoginPage() {
   const [errors, setErrors] = useState({});
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [sessionMessage] = useState(location.state?.message || "");
+
+  // const [sessionMessage] = useState(location.state?.message || "");
+  const sessionMessage = location.state?.message || "";
 
   const handleChange = (event) => {
-    setForm({ ...form, [event.target.name]: event.target.value });
+    setForm({
+      ...form,
+      [event.target.name]: event.target.value,
+    });
   };
 
   const handleSubmit = async (event) => {
@@ -36,24 +44,25 @@ export default function LoginPage() {
     setClientErrors(newClientErrors);
 
     if (Object.keys(newClientErrors).length > 0) {
+      // ezt töröld, ha tesztelni akarod a szerverről jövő errort is
       return;
     }
 
     setLoading(true);
 
     try {
-      await login({ email: form.email, password: form.password });
-      // navigate("/");
-      const from = location.state?.from;
-      navigate(from ? `${from.pathname}${from.search}${from.hash}` : "/", {
-        replace: true,
+      await login({
+        email: form.email,
+        password: form.password,
       });
+
+      // Eredeti oldal visszaállítása, ha védett oldalról érkezünk
+      const redirectTo = location.state?.from?.pathname || "/";
+
+      navigate(redirectTo, { replace: true });
     } catch (error) {
-      if (error.status === 400 && error.data?.errors) {
-        setErrors(error.data.errors);
-      } else {
-        setError(error.message || "Client: Sikertelen bejelentkezés.");
-      }
+      console.error(error);
+      setError(error.message || "Client: Nem sikerült elérni a szervert");
     } finally {
       setLoading(false);
     }
@@ -135,7 +144,7 @@ export default function LoginPage() {
 
         <div className={styles.registerPrompt}>
           <span>Még nincs fiókod?</span>
-          <Link to="/regisztracio">Regisztrálj</Link>
+          <Link to="/register">Regisztrálj</Link>
         </div>
       </div>
     </div>

@@ -11,13 +11,18 @@ import { errorHandler } from "./middleware/error.middleware.js";
 const app = express();
 
 // 1. GLOBAL MIDDLEWARE
-app.use(cors({ origin: process.env.CLIENT_ORIGIN, credentials: true }));
+app.use(
+  cors({
+    origin: process.env.CLIENT_ORIGIN,
+    credentials: true, // enélkül a cookie nem megy át
+  }),
+);
 app.use(express.json());
 app.use(cookieParser());
 
 // 2. ROUTES
-app.use("/", authRoutes);
-app.use("/felhasznalok", userRoutes);
+app.use("/auth", authRoutes);
+app.use("/users", userRoutes);
 
 // 3. NOT FOUND
 app.use(notFoundHandler);

@@ -1,12 +1,16 @@
 import { Link, useNavigate } from "react-router";
 import { useState } from "react";
+
+import { useAuth } from "../../hooks/useAuth";
 import { validateRegister } from "./RegisterPage.validation";
-import { apiFetch } from "../../services/api";
+
 import logo from "../../assets/panic_desk_logo.png";
 import styles from "./RegisterPage.module.css";
 
 export default function RegisterPage() {
   const navigate = useNavigate();
+
+  const { register } = useAuth();
 
   const [form, setForm] = useState({
     name: "",
@@ -35,32 +39,24 @@ export default function RegisterPage() {
     setClientErrors(newClientErrors);
 
     if (Object.keys(newClientErrors).length > 0) {
+      // ezt töröld, ha tesztelni akarod a szerverről jövő errort is
       return;
     }
 
     setLoading(true);
 
     try {
-      const data = await apiFetch("/regisztracio", {
-        method: "POST",
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          password: form.password,
-          passwordConfirm: form.passwordConfirm,
-        }),
+      await register({
+        name: form.name,
+        email: form.email,
+        password: form.password,
+        passwordConfirm: form.passwordConfirm,
       });
 
-      // navigate("/", { state: { message: data.message } });
-      navigate("/bejelentkezes", { state: { message: data.message } });
+      navigate("/");
     } catch (error) {
       console.error(error);
-
-      if (error.status === 400 && error.data?.errors) {
-        setErrors(error.data.errors);
-      } else {
-        setError(error.message || "Client: Nem sikerült elérni a szervert");
-      }
+      setError(error.message || "Client: Nem sikerült elérni a szervert");
     } finally {
       setLoading(false);
     }
@@ -167,7 +163,7 @@ export default function RegisterPage() {
 
         <div className={styles.loginPrompt}>
           <span>Van már fiókod?</span>
-          <Link to="/bejelentkezes">Jelentkezz be</Link>
+          <Link to="/login">Jelentkezz be</Link>
         </div>
       </div>
     </div>
