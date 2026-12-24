@@ -1,14 +1,15 @@
 # Backend (Express)
 
+### Telepített csomagok:
 - npm init -y
 - npm install express
 - npm install nodemon --save-dev
-* npm install dotenv
-* npm install pg
-** npm install cors
--- npm install bcryptjs
-***npm install jsonwebtoken
----npm install cookie-parser
+- npm install dotenv
+- npm install pg
+- npm install cors
+- npm install bcryptjs
+-npm install jsonwebtoken
+- npm install cookie-parser
 
 Az index.js fájlt, server.js és app.js fájltra szétosztása, bevett szokás.
 Teszteknél portütközés elkerülése
