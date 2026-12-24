@@ -1,14 +1,14 @@
 # Backend (Express)
 
-npm init -y
-npm install express
-npm install nodemon --save-dev
-npm install dotenv
-npm install pg
-npm install cors
-npm install bcryptjs
-npm install jsonwebtoken
-npm install cookie-parser
+- npm init -y
+- npm install express
+- npm install nodemon --save-dev
+* npm install dotenv
+* npm install pg
+** npm install cors
+-- npm install bcryptjs
+***npm install jsonwebtoken
+---npm install cookie-parser
 
 Az index.js fájlt, server.js és app.js fájltra szétosztása, bevett szokás.
 Teszteknél portütközés elkerülése
@@ -27,10 +27,10 @@ Ezzel a paranccsal tudok generáltatni random 128 karakter hosszú JWT secrethez
 
 # Frontend (React)
 
-## npm create vite .
-## npm install react-router
-## npm install @fontsource-variable/inter
-## npm install react-icons
+### npm create vite .
+### npm install react-router
+### npm install @fontsource-variable/inter
+### npm install react-icons
 
 npm install @fontsource-variable/inter
 Az inter betűtípust tölti le és használja a frontend. (Előtelepített betűstílus)
